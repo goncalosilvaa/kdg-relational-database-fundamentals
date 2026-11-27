@@ -1,4 +1,10 @@
 -- Enterprise Table Creation
+DROP TABLE IF EXISTS departments CASCADE;
+DROP TABLE IF EXISTS employees CASCADE;
+DROP TABLE IF EXISTS projects CASCADE;
+DROP TABLE IF EXISTS locations CASCADE;
+DROP TABLE IF EXISTS tasks CASCADE;
+DROP TABLE IF EXISTS family_members CASCADE;
 
 CREATE TABLE departments(
     department_id NUMERIC(2)
@@ -21,7 +27,8 @@ CREATE TABLE employees(
     birth_date  DATE,
     salary      NUMERIC(7, 2)
         CONSTRAINT ch_employees_salary CHECK(salary<=85000),
-    parkingspot NUMERIC(4) UNIQUE,
+    parking_spot NUMERIC(4)
+        CONSTRAINT uq_employees_parking_spot UNIQUE,
     gender      VARCHAR(50) NOT NULL,
     department_id   NUMERIC(2)
         CONSTRAINT fk_employees_department_id REFERENCES departments(department_id),
@@ -58,7 +65,7 @@ CREATE TABLE tasks(
 CREATE TABLE family_members(
     employee_id CHAR(9)
         CONSTRAINT fk_family_members_employee_id REFERENCES employees(employee_id),
-    name        VARCHAR(50) NOT NULL,
+    name        VARCHAR(50),
     gender      VARCHAR(50) NOT NULL,
     birth_date  DATE
         CONSTRAINT ch_family_members_birth_date CHECK(birth_date BETWEEN TO_DATE('20-03-1950', 'DD-MM-YYYY') AND TO_DATE('01-01-2018', 'DD-MM-YYYY')),

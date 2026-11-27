@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/Exercises/combo_exercises.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
-    <file url="file://$PROJECT_DIR$/Exercises/part_2.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
-    <file url="file://$PROJECT_DIR$/Exercises/part_3.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
-    <file url="file://$PROJECT_DIR$/Exercises/sql_w4.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
-    <file url="file://$PROJECT_DIR$/Exercises/sql_w5.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T1/combo_exercises.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T1/part_2.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T1/part_3.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T1/sql_w4.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T1/sql_w5.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T2/W1/Enterprise_Table_Creation.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T2/W1/Exercise1_LDM-DDL.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
+    <file url="file://$PROJECT_DIR$/Exercises/T2/W2/07_DDL_ALTER_DROP_IDENTITY_and_DML_EX_EN.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
     <file url="file://$PROJECT_DIR$/Script/04_01_SCRIPT_JOINS.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
     <file url="file://$PROJECT_DIR$/Script/05_1_Aggregated_Functions_GROUPBY_HAVING_outerJoin.sql" value="723fe16c-6295-4cd9-b7ec-b0d71f8f6319" />
   </component>
