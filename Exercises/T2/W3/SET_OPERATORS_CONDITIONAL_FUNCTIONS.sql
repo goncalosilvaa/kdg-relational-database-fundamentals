@@ -56,18 +56,21 @@
         CASE WHEN last_name IS NULL OR TRIM(last_name)='' THEN '/' ELSE TRIM(last_name) END)
     FROM employees;
 
+    SELECT REPLACE(CONCAT_WS(' ', first_name, infix, last_name), ' ', '/')
+    FROM employees;
+
 -- Exercise 3:
 --
 -- a. Show for all employees the first name of their partner.
 -- If an employee does not have a partner show the text
 -- ‘Single’ instead of his/her first name.
-    SELECT e.employee_id, e.first_name, e.birth_date, COALESCE(fm.name, 'Single') AS partner
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner
     FROM employees e
         LEFT JOIN family_members fm ON(e.employee_id=fm.employee_id)
     WHERE UPPER(fm.relationship)='PARTNER'
-        OR fm.relationship IS NULL;
+        OR fm.employee_id IS NULL;
 
-    SELECT e.employee_id, e.first_name, e.birth_date, COALESCE(fm.name, 'Single') AS partner
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner
     FROM employees e
         LEFT JOIN family_members fm ON(e.employee_id=fm.employee_id)
         AND UPPER(fm.relationship)='PARTNER';
@@ -75,10 +78,10 @@
 -- b. Now also show the date of birth of the partner and the
 -- first name of the oldest of the two (i.e. the partner with
 -- the smallest date of birth).
-    SELECT e.employee_id, e.first_name, e.birth_date, COALESCE(fm.name, 'Single') AS partner,
-           fm.birth_date AS birth_date_partner,
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner,
+           TO_CHAR(fm.birth_date, 'YYYY-MM-DD') "birth_date partner",
            CASE
-               WHEN fm.birth_date IS NULL THEN e.first_name
+               WHEN fm.employee_id IS NULL THEN e.first_name
                WHEN e.birth_date<=fm.birth_date THEN e.first_name
                ELSE fm.name
            END AS first_name
@@ -87,11 +90,32 @@
     WHERE UPPER(fm.relationship)='PARTNER'
        OR fm.relationship IS NULL;
 
-    SELECT e.employee_id, e.first_name, e.birth_date, COALESCE(fm.name, 'Single') AS partner,
-           fm.birth_date AS birth_date_partner,
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner,
+           TO_CHAR(fm.birth_date, 'YYYY-MM-DD') "birth_date partner",
            CASE
-               WHEN fm.birth_date IS NULL THEN e.first_name
+               WHEN COALESCE(fm.birth_date, CURRENT_DATE)>e.birth_date THEN e.first_name
+               ELSE fm.name
+               END AS first_name
+    FROM employees e
+             LEFT JOIN family_members fm ON(e.employee_id=fm.employee_id)
+    WHERE UPPER(fm.relationship)='PARTNER'
+       OR fm.relationship IS NULL;
+
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner,
+           TO_CHAR(fm.birth_date, 'YYYY-MM-DD') "birth_date partner",
+           CASE
+               WHEN fm.employee_id IS NULL THEN e.first_name
                WHEN e.birth_date<=fm.birth_date THEN e.first_name
+               ELSE fm.name
+               END AS first_name
+    FROM employees e
+             LEFT JOIN family_members fm ON(e.employee_id=fm.employee_id)
+                AND UPPER(fm.relationship)='PARTNER';
+
+    SELECT e.employee_id, e.first_name, TO_CHAR(e.birth_date, 'YYYY-MM-DD') AS birth_date, COALESCE(fm.name, 'Single') AS partner,
+           TO_CHAR(fm.birth_date, 'YYYY-MM-DD') "birth_date partner",
+           CASE
+               WHEN COALESCE(fm.birth_date, CURRENT_DATE)>e.birth_date THEN e.first_name
                ELSE fm.name
                END AS first_name
     FROM employees e
@@ -101,21 +125,60 @@
 -- Exercise 4
 -- Combining different types of functions:
 -- a. How many seconds have passed today already?
+    SET TIME ZONE 'Europe/Brussels';
+    SHOW TIMEZONE;
+    SELECT CURRENT_TIMESTAMP;
+    SELECT TO_CHAR(CURRENT_TIMESTAMP, 'SSSS');
 
 -- b. Based on the system time, calculate how many minutes
 -- before this class ends.
+    SELECT -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI'),
+           CURRENT_TIMESTAMP,
+           -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP,
+           CONCAT_WS(' ', 'The class ends in',
+                     DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)*60+
+                     DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP), 'minutes.');
 
--- Now calculate the same, but show the result in both hours &
+-- c. Now calculate the same, but show the result in both hours &
 -- minutes?
+SELECT -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI'),
+       CURRENT_TIMESTAMP,
+       -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP,
+       CONCAT_WS(' ', 'The class ends in',
+                 DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP), 'hour and',
+                 DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP), 'minutes.');
 
 -- d. If the class is less than an hour, only display the number of
 -- minutes (not the hour) (use a conditional function)
+    SELECT -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI'),
+           CURRENT_TIMESTAMP,
+           -- TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP,
+           CONCAT_WS(' ', 'The class ends in',
+                CASE WHEN DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)>0 THEN
+                     CONCAT_WS(' ', DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP), 'hour and')
+                END,
+                     DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP), 'minutes.');
 
 -- e. Based on the end time of the class and the system date, print
 -- whether the class has ended or is still in progress.
+    SELECT CONCAT_WS(' ', 'The class',
+            CASE
+                WHEN DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD-MM-YYYY HH24:MI')-CURRENT_TIMESTAMP)<0 THEN 'has ended.'
+                ELSE 'is in progress.'
+            END
+           );
 
 -- f. Now depending on the end time of the class and the system
 -- date, show how long is left (see d. ) or how long it has been
 -- finished.
 -- Hint: use the ABS(number) function to make any negative
 -- number positive (absolute value).
+    SELECT CONCAT_WS(' ', 'The class',
+                     CASE WHEN DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)<=0
+                         AND DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)<=0 THEN 'has been over for'
+                          ELSE 'is in progress for another'
+                     END,
+                     CASE WHEN ABS(DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP))>0 THEN
+                         CONCAT_WS(' ', ABS(DATE_PART('hours', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)), 'hour(s) and')
+                     END,
+                     ABS(DATE_PART('minutes', TO_TIMESTAMP('4/12/2026 12:45', 'DD/MM/YYYY HH24:MI')-CURRENT_TIMESTAMP)), 'minutes.');
