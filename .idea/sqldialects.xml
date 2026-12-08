@@ -11,6 +11,8 @@
     <file url="file://$PROJECT_DIR$/Exercises/T2/W1/Exercise1_LDM-DDL.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/Exercises/T2/W2/07_DDL_ALTER_DROP_IDENTITY_and_DML_EX_EN.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/Exercises/T2/W3/SET_OPERATORS_CONDITIONAL_FUNCTIONS.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/Exercises/T2/W4/Subqueries_Views.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/Exercises/T2/W4/W8_Combo_Exercises.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/Script/04_01_SCRIPT_JOINS.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/Script/05_1_Aggregated_Functions_GROUPBY_HAVING_outerJoin.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/Script/_pg_CRE_ENTERPRISE_EN.sql" dialect="PostgreSQL" />
